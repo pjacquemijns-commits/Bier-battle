@@ -1,0 +1,2342 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <title>Bier Battle</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    ...
+
+    <script>
+      const __firebase_config = JSON.stringify({
+        apiKey: "AIzaSyCOWtA7Jjv6hfqxwQ3BvwBtvWbRpYexFOI",
+        authDomain: "patrick-ae82d.firebaseapp.com",
+        projectId: "patrick-ae82d",
+        storageBucket: "patrick-ae82d.appspot.com",
+        messagingSenderId: "270807133392",
+        appId: "1:270807133392:web:f2c93ed88596394dac02d5",
+        measurementId: "G-1LL8KGGPDP"
+      });
+    </script>
+</script>
+    <style>
+        ...
+    </style>
+</head>
+<body>
+    <div id="root">Laden...</div>
+
+    <script type="text/babel" data-presets="react">
+        // De rest van je app-code...
+    </script>
+    
+    ...
+</body>
+</html>
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+    <title>Bier Battle</title>
+
+ 
+
+    <meta name="apple-mobile-web-app-capable" content="yes">
+
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+    <meta name="theme-color" content="#111827">
+
+    <link rel="manifest" href="manifest.json">
+
+    <link rel="apple-touch-icon" href="icon-192x192.png">
+
+ 
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+
+    <script src="https://unpkg.com/react@17/umd/react.development.js"></script>
+
+    <script src="https://unpkg.com/react-dom@17/umd/react-dom.development.js"></script>
+
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <style>
+
+        body { font-family: 'Inter', sans-serif; }
+
+        #root:empty {
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            min-height: 100vh;
+
+            background-color: #111827;
+
+            color: white;
+
+            font-size: 1.25rem;
+
+        }
+
+    </style>
+
+</head>
+
+<body class="bg-gray-900">
+
+    <div id="root">Laden...</div>
+
+ 
+
+    <script type="text/babel" data-presets="react">
+
+        const { useState, useEffect, useRef, createContext, useContext, useCallback } = React;
+
+ 
+
+        // --- Effects Context for Screen Animations ---
+
+        const EffectsContext = createContext(null);
+
+ 
+
+        const EffectsProvider = ({ children }) => {
+
+            const [elements, setElements] = useState([]);
+
+ 
+
+            const triggerElement = useCallback((type, count = 1, colorOptions = null) => {
+
+                const newElements = Array.from({ length: count }).map(() => {
+
+                    const isFirework = type.includes('_firework');
+
+                    const isRain = type.includes('_rain');
+
+                    const color = colorOptions
+
+                        ? colorOptions[Math.floor(Math.random() * colorOptions.length)]
+
+                        : `hsl(${Math.random() * 360}, 90%, 70%)`;
+
+                    let animation;
+
+                    if (isFirework) {
+
+                        animation = `firework-burst ${1.5 + Math.random() * 2}s cubic-bezier(0.25, 1, 0.5, 1) forwards`;
+
+                    } else if (isRain) {
+
+                        animation = `rain-fall ${2 + Math.random() * 3}s linear forwards`;
+
+                    } else {
+
+                        animation = `fly-by ${2 + Math.random() * 3}s linear forwards`;
+
+                    }
+
+                    return {
+
+                        id: Math.random(),
+
+                        type: type.replace('_firework', '').replace('_rain', ''),
+
+                        color,
+
+                        style: {
+
+                            top: isRain ? '-20%' : `${isFirework ? Math.random() * 50 + 25 : Math.random() * 100}%`,
+
+                            left: `${isFirework ? Math.random() * 50 + 25 : Math.random() * 100}%`,
+
+                            transform: `rotate(${Math.random() * 360}deg) scale(${0.5 + Math.random() * 1})`,
+
+                            animation: animation
+
+                        }
+
+                    };
+
+                });
+
+                setElements(current => [...current, ...newElements]);
+
+            }, []);
+
+ 
+
+            const removeElement = (id) => {
+
+                setElements(current => current.filter(p => p.id !== id));
+
+            };
+
+ 
+
+            return (
+
+                <EffectsContext.Provider value={{ triggerElement }}>
+
+                    {children}
+
+                    <div className="fixed inset-0 pointer-events-none z-[100] overflow-hidden">
+
+                        {elements.map(el => {
+
+                            let Component;
+
+                            switch (el.type) {
+
+                                case 'penis': Component = PenisSVG; break;
+
+                                case 'vagina': Component = VaginaSVG; break;
+
+                                case 'boobs': Component = BoobsSVG; break;
+
+                                case 'dwarf': Component = DwarfSVG; break;
+
+                                case 'beer': Component = BeerMugSVG; break;
+
+                                case 'gnome': Component = GnomeSVG; break;
+
+                                case 'butt': Component = ButtSVG; break;
+
+                                case 'coin': Component = CoinSVG; break;
+
+                                case 'monkey': Component = CymbalMonkeySVG; break;
+
+                                case 'rainbow': Component = RainbowSVG; break;
+
+                                case 'confetti': Component = ConfettiSVG; break;
+
+                                default: return null;
+
+                            }
+
+                            return (
+
+                                <div key={el.id} className="absolute" style={el.style} onAnimationEnd={() => removeElement(el.id)}>
+
+                                    <Component color={el.color} />
+
+                                </div>
+
+                            );
+
+                        })}
+
+                    </div>
+
+                </EffectsContext.Provider>
+
+            );
+
+        };
+
+ 
+
+        const useEffects = () => useContext(EffectsContext);
+
+ 
+
+        const GlobalStyles = () => (
+
+          <style>{`
+
+            @keyframes fly-by {
+
+              0% { transform: translate(-100px, -100px) rotate(0deg); opacity: 1; }
+
+              100% { transform: translate(100vw, 100vh) rotate(720deg); opacity: 0; }
+
+            }
+
+            @keyframes firework-burst {
+
+              0% { transform: scale(0.1) rotate(0deg); opacity: 1; }
+
+              100% { transform: translate(${(Math.random() - 0.5) * 1000}px, ${(Math.random() - 0.5) * 1000}px) scale(1.5) rotate(720deg); opacity: 0; }
+
+            }
+
+            @keyframes rain-fall {
+
+              0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
+
+              100% { transform: translateY(110vh) rotate(720deg); opacity: 1; }
+
+            }
+
+            @keyframes dancing-penis {
+
+              0%, 100% { transform: rotate(-10deg) translateY(-10px); }
+
+              50% { transform: rotate(10deg) translateY(10px); }
+
+            }
+
+             @keyframes belly-explode {
+
+              0% { transform: scale(1); }
+
+              50% { transform: scale(1.5); background-color: red; }
+
+              100% { transform: scale(0); opacity: 0; }
+
+            }
+
+            @keyframes police-flash {
+
+                0%, 100% { background-color: rgba(0, 0, 255, 0.7); }
+
+                50% { background-color: rgba(255, 0, 0, 0.7); }
+
+            }
+
+            @keyframes shake-and-move {
+
+                0% { transform: translate(0, 0) rotate(0deg); }
+
+                25% { transform: translate(5px, 5px) rotate(1deg); }
+
+                50% { transform: translate(0, 0) rotate(0eg); }
+
+                75% { transform: translate(-5px, 5px) rotate(-1deg); }
+
+                100% { transform: translate(0, 0) rotate(0deg); }
+
+            }
+
+          `}</style>
+
+        );
+
+ 
+
+        const PenisSVG = ({color}) => <svg width="60" height="100" viewBox="0 0 80 250" className="w-12 h-20" fill={color || 'currentColor'} style={{color: color || '#fecaca'}}><rect x="25" y="0" width="30" height="220" rx="15" /><circle cx="20" cy="225" r="20" /><circle cx="60" cy="225" r="20" /></svg>;
+
+        const VaginaSVG = ({color}) => <svg width="100" height="100" viewBox="0 0 100 100" className="w-20 h-20" fill={color || 'currentColor'} style={{color: color || '#fbcfe8'}}><path d="M50 10 C 20 20, 20 80, 50 90 C 80 80, 80 20, 50 10 Z M 50 30 C 45 35, 45 65, 50 70 C 55 65, 55 35, 50 30 Z" /></svg>;
+
+        const BoobsSVG = ({color}) => <svg width="150" height="100" viewBox="0 0 150 100" className="w-24 h-20" fill={color || 'currentColor'} style={{color: color || '#fca5a5'}}><circle cx="50" cy="50" r="40" /><circle cx="100" cy="50" r="40" /><circle cx="50" cy="50" r="10" fill="#f472b6" /><circle cx="100" cy="50" r="10" fill="#f472b6" /></svg>;
+
+        const DwarfSVG = () => <svg width="100" height="120" viewBox="0 0 100 120" className="w-20 h-24"><path d="M50 10 C 40 0, 60 0, 50 10 Z M 30 40 C 20 30, 80 30, 70 40 L 90 110 L 10 110 Z" fill="#d2b48c" /><rect x="40" y="20" width="20" height="20" fill="red" /><path d="M20 60 L 80 60 L 50 90 Z" fill="brown" /></svg>;
+
+        const BeerMugSVG = () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="#ffc107" stroke="#a16207" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M17 11.5a5.5 5.5 0 1 0-11 0"/><path d="M14 12v7a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2v-7"/><path d="M18 12h2v4h-2z"/><path d="M12 7.5c.5 2.5 1.5 3.5 2.5 4.5"/><path d="M8.5 12c.5-1 1.5-2 2.5-4.5"/></svg>;
+
+        const GnomeSVG = () => <svg width="100" height="120" viewBox="0 0 100 120" className="w-20 h-24"><path d="M50 0 L 20 30 L 80 30 Z" fill="red" /><rect x="20" y="30" width="60" height="60" fill="blue" /><path d="M30 90 L 70 90 L 70 120 L 30 120 Z" fill="brown" /><text x="50" y="75" textAnchor="middle" fontSize="40" transform="rotate(180 50 75)">🖕</text></svg>;
+
+        const ButtSVG = () => <svg width="150" height="100" viewBox="0 0 150 100" className="w-24 h-20" fill="#FFDAB9"><path d="M75 50 C 25 100, 25 0, 75 50 Z M 75 50 C 125 100, 125 0, 75 50 Z" /></svg>;
+
+        const CoinSVG = () => <svg width="24" height="24" viewBox="0 0 24 24" fill="gold" stroke="orange" strokeWidth="2"><circle cx="12" cy="12" r="10" /><text x="12" y="16" textAnchor="middle" fontSize="12" fill="black">$</text></svg>;
+
+        const CymbalMonkeySVG = () => <svg width="100" height="100" viewBox="0 0 100 100" className="w-20 h-20"><circle cx="50" cy="50" r="30" fill="brown" /><circle cx="40" cy="45" r="5" fill="black" /><circle cx="60" cy="45" r="5" fill="black" /><path d="M40 60 Q 50 70 60 60" stroke="black" fill="none" /><circle cx="20" cy="50" r="10" fill="gold" /><circle cx="80" cy="50" r="10" fill="gold" /></svg>;
+
+        const TrophyIcon = () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M8 12a4 4 0 0 1 8 0H8Z"/></svg>;
+
+        const GamepadIcon = () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="6" x2="10" y1="12" y2="12"/><line x1="8" x2="8" y1="10" y2="14"/><path d="M13 17v-4"/><path d="m15 15-2-2-2 2"/><path d="M22 6v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2h16c1.1 0 2 .9 2 2z"/></svg>;
+
+        const CopyIcon = () => <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>;
+
+        const HeartIcon = () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>;
+
+        const RainbowSVG = () => <svg width="24" height="12" viewBox="0 0 24 12"><defs><linearGradient id="rainbow" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stopColor="red"/><stop offset="20%" stopColor="orange"/><stop offset="40%" stopColor="yellow"/><stop offset="60%" stopColor="green"/><stop offset="80%" stopColor="blue"/><stop offset="100%" stopColor="purple"/></linearGradient></defs><path d="M0 12 A12 12 0 0 1 24 12 Z" fill="url(#rainbow)"/></svg>;
+
+        const ConfettiSVG = ({ color }) => <div className="w-2 h-4" style={{ backgroundColor: color }}></div>;
+
+        const TrendingUpIcon = () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>;
+
+        const TrendingDownIcon = () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="23 18 13.5 8.5 8.5 13.5 1 6"/><polyline points="17 18 23 18 23 12"/></svg>;
+
+ 
+
+        const FirebaseContext = createContext(null);
+
+        const useFirebase = () => useContext(FirebaseContext);
+
+        const FirebaseProvider = ({ children }) => {
+
+            const [services, setServices] = useState({ app: null, auth: null, db: null, lib: null });
+
+            const [loading, setLoading] = useState(true);
+
+            useEffect(() => {
+
+                const initialize = async () => {
+
+                    const { initializeApp } = window.firebase.app;
+
+                    const { getAuth, signInAnonymously, onAuthStateChanged, signInWithCustomToken } = window.firebase.auth;
+
+                    const { getFirestore, doc, setDoc, getDoc, onSnapshot, updateDoc, arrayUnion, writeBatch, runTransaction } = window.firebase.firestore;
+
+                    const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : {};
+
+                    const app = initializeApp(firebaseConfig);
+
+                    const auth = getAuth(app);
+
+                    const db = getFirestore(app);
+
+                    const lib = { signInAnonymously, onAuthStateChanged, signInWithCustomToken, doc, setDoc, getDoc, onSnapshot, updateDoc, arrayUnion, writeBatch, runTransaction };
+
+                    setServices({ app, auth, db, lib });
+
+                    setLoading(false);
+
+                };
+
+                if (window.firebase) {
+
+                    initialize();
+
+                } else {
+
+                    window.addEventListener('firebase-loaded', initialize);
+
+                }
+
+                return () => window.removeEventListener('firebase-loaded', initialize);
+
+            }, []);
+
+            if (loading) {
+
+                return <div className="flex items-center justify-center h-screen bg-gray-900 text-white">Firebase initialiseren...</div>;
+
+            }
+
+            return <FirebaseContext.Provider value={services}>{children}</FirebaseContext.Provider>;
+
+        };
+
+ 
+
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'bier-battle-dev';
+
+        const generateTeamId = () => Math.random().toString(36).substring(2, 8).toUpperCase();
+
+        const getTodayString = () => new Date().toISOString().split('T')[0];
+
+ 
+
+        function App() {
+
+            return (
+
+                <FirebaseProvider>
+
+                    <EffectsProvider>
+
+                        <MainApp />
+
+                    </EffectsProvider>
+
+                </FirebaseProvider>
+
+            );
+
+        }
+
+ 
+
+        function MainApp() {
+
+            const { auth, db, lib } = useFirebase();
+
+            const [user, setUser] = useState(null);
+
+            const [userData, setUserData] = useState(null);
+
+            const [teamData, setTeamData] = useState(null);
+
+            const [loading, setLoading] = useState(true);
+
+            const [error, setError] = useState('');
+
+            const [currentView, setCurrentView] = useState({ type: 'dashboard' });
+
+            useEffect(() => {
+
+                if (!auth || !db || !lib) return;
+
+                const unsubscribe = lib.onAuthStateChanged(auth, async (firebaseUser) => {
+
+                    if (firebaseUser) {
+
+                        const userDocRef = lib.doc(db, `artifacts/${appId}/public/data/users`, firebaseUser.uid);
+
+                        const unsubUser = lib.onSnapshot(userDocRef, (userDocSnap) => {
+
+                            setUserData(userDocSnap.exists() ? userDocSnap.data() : null);
+
+                            setUser(firebaseUser);
+
+                            setLoading(false);
+
+                        });
+
+                        return () => unsubUser();
+
+                    } else {
+
+                        try {
+
+                            const token = typeof __initial_auth_token !== 'undefined' ? __initial_auth_token : null;
+
+                            if (token) await lib.signInWithCustomToken(auth, token);
+
+                            else await lib.signInAnonymously(auth);
+
+                        } catch (err) {
+
+                            setError("Authenticatie mislukt. Probeer de pagina te vernieuwen.");
+
+                            setLoading(false);
+
+                        }
+
+                    }
+
+                });
+
+                return () => unsubscribe();
+
+            }, [auth, db, lib]);
+
+            useEffect(() => {
+
+                if (!db || !lib || !userData?.teamId) {
+
+                    setTeamData(null);
+
+                    return;
+
+                };
+
+                const teamDocRef = lib.doc(db, `artifacts/${appId}/public/data/teams`, userData.teamId);
+
+                const unsubscribe = lib.onSnapshot(teamDocRef, (doc) => {
+
+                    if (doc.exists()) setTeamData(doc.data());
+
+                    else {
+
+                        setTeamData(null);
+
+                        setUserData(ud => ({ ...ud, teamId: null }));
+
+                    }
+
+                });
+
+                return () => unsubscribe();
+
+            }, [db, lib, userData?.teamId]);
+
+            const handleUserSetup = async (name, teamIdInput = null) => {
+
+                if (!user || !db || !lib) return;
+
+                setLoading(true);
+
+                setError('');
+
+                try {
+
+                    const userDocRef = lib.doc(db, `artifacts/${appId}/public/data/users`, user.uid);
+
+                    const newUserData = { uid: user.uid, name, score: 0, gayScore: 0, minigamePlays: { tinder: {}, adtjeKratje: {}, tapKoning: {} }, portfolio: {} };
+
+                    if (teamIdInput) {
+
+                        const teamDocRef = lib.doc(db, `artifacts/${appId}/public/data/teams`, teamIdInput);
+
+                        if (!(await lib.getDoc(teamDocRef)).exists()) throw new Error("Team ID niet gevonden.");
+
+                        await lib.updateDoc(teamDocRef, { members: lib.arrayUnion({ uid: user.uid, name, score: 0 }) });
+
+                        newUserData.teamId = teamIdInput;
+
+                    } else {
+
+                        const finalTeamId = generateTeamId();
+
+                        const teamDocRef = lib.doc(db, `artifacts/${appId}/public/data/teams`, finalTeamId);
+
+                        await lib.setDoc(teamDocRef, { id: finalTeamId, owner: user.uid, members: [{ uid: user.uid, name, score: 0 }] });
+
+                        newUserData.teamId = finalTeamId;
+
+                    }
+
+                    await lib.setDoc(userDocRef, newUserData);
+
+                } catch (err) {
+
+                    setError(err.message);
+
+                } finally {
+
+                    setLoading(false);
+
+                }
+
+            };
+
+            const batchUpdateScores = async (scoreUpdates) => {
+
+                if (!teamData || !db || !lib) return;
+
+                const batch = lib.writeBatch(db);
+
+                const teamDocRef = lib.doc(db, `artifacts/${appId}/public/data/teams`, userData.teamId);
+
+                const updatedMembers = JSON.parse(JSON.stringify(teamData.members));
+
+                for (const update of scoreUpdates) {
+
+                    const userDocRef = lib.doc(db, `artifacts/${appId}/public/data/users`, update.uid);
+
+                    const memberIndex = updatedMembers.findIndex(m => m.uid === update.uid);
+
+                    if (memberIndex !== -1) {
+
+                        const currentScore = updatedMembers[memberIndex].score || 0;
+
+                        const newScore = currentScore + update.scoreChange;
+
+                        updatedMembers[memberIndex].score = newScore;
+
+                        batch.update(userDocRef, { score: newScore });
+
+                    }
+
+                }
+
+                batch.update(teamDocRef, { members: updatedMembers });
+
+                await batch.commit();
+
+            };
+
+            const updateScoreAndPlays = async (points, gameName = null) => {
+
+                const updatePayload = { uid: user.uid, scoreChange: points };
+
+                await batchUpdateScores([updatePayload]);
+
+                if (gameName) {
+
+                    const userDocRef = lib.doc(db, `artifacts/${appId}/public/data/users`, user.uid);
+
+                    const today = getTodayString();
+
+                    const plays = userData.minigamePlays || {};
+
+                    const gamePlays = plays[gameName] || { lastPlayed: '', count: 0 };
+
+                    const newCount = gamePlays.lastPlayed === today ? gamePlays.count + 1 : 1;
+
+                    const playUpdate = { [`minigamePlays.${gameName}`]: { lastPlayed: today, count: newCount } };
+
+                    await lib.updateDoc(userDocRef, playUpdate);
+
+                }
+
+            };
+
+            const handleGayScoreUpdate = async (points) => {
+
+                if (!user || !db || !lib) return;
+
+                const userDocRef = lib.doc(db, `artifacts/${appId}/public/data/users`, user.uid);
+
+                await lib.updateDoc(userDocRef, {
+
+                    gayScore: (userData.gayScore || 0) + points
+
+                });
+
+            };
+
+            const handleDateReward = async () => {
+
+                const matches = Math.floor(Math.random() * 100);
+
+                await handleGayScoreUpdate(matches);
+
+                setCurrentView({ type: 'grindrDate', matches });
+
+            };
+
+            if (loading) return <div className="flex items-center justify-center h-screen bg-gray-900 text-white">Gegevens laden...</div>;
+
+            if (!userData || !userData.teamId) return <SetupScreen onSetup={handleUserSetup} error={error} loading={loading} />;
+
+            const renderView = () => {
+
+                const gameProps = { onBack: () => setCurrentView({type: 'dashboard'}), onGameEnd: updateScoreAndPlays, userData, user, teamData };
+
+                switch (currentView.type) {
+
+                    case 'slotMachine': return <SlotMachineGame {...gameProps} />;
+
+                    case 'beerPong': return <BeerPongGame {...gameProps} />;
+
+                    case 'barrelSlide': return <BarrelSlideGame {...gameProps} />;
+
+                    case 'tapKoning': return <TapKoningGame {...gameProps} />;
+
+                    case 'beerFeed': return <BeerFeedGame {...gameProps} onDateReward={handleDateReward} />;
+
+                    case 'adtjeKratje': return <AdtjeKratjeGame {...gameProps} />;
+
+                    case 'beerMarket': return <BeerMarketGame {...gameProps} />;
+
+                    case 'tinder': return <TinderGame {...gameProps} onGayScoreUpdate={handleGayScoreUpdate} />;
+
+                    case 'grindr': return <GrindrProfile friends={teamData.members.map(m => m.name)} onClose={() => setCurrentView({type: 'dashboard'})} />;
+
+                    case 'grindrDate': return <GrindrProfile friends={teamData.members.map(m => m.name)} matches={currentView.matches} onClose={() => setCurrentView({type: 'dashboard'})} />;
+
+                    default: return <Dashboard user={user} userData={userData} teamData={teamData} onNavigate={(type) => setCurrentView({type})} updateScore={updateScoreAndPlays} batchUpdateScores={batchUpdateScores} />;
+
+                }
+
+            };
+
+            return (
+
+                <>
+
+                    <GlobalStyles />
+
+                    <div className="bg-gray-900 text-white min-h-screen font-sans">
+
+                        <div className="container mx-auto p-4 max-w-4xl">{renderView()}</div>
+
+                    </div>
+
+                </>
+
+            );
+
+        }
+
+        function SetupScreen({ onSetup, error, loading }) {
+
+            const [name, setName] = useState('');
+
+            const [teamId, setTeamId] = useState('');
+
+            const [isJoining, setIsJoining] = useState(false);
+
+            const handleSubmit = (e) => { e.preventDefault(); if (name.trim()) onSetup(name.trim(), isJoining ? teamId.trim().toUpperCase() : null); };
+
+            return <div className="flex flex-col items-center justify-center min-h-screen p-4 bg-gray-900"><div className="w-full max-w-md p-8 space-y-6 bg-gray-800 rounded-2xl shadow-lg"><div className="text-center"><h1 className="text-4xl font-bold text-yellow-400">Bier Battle</h1><p className="text-gray-300 mt-2">Houd bij wie de meeste biertjes drinkt!</p></div><div className="flex bg-gray-700 rounded-full p-1"><button onClick={() => setIsJoining(false)} className={`w-1/2 p-2 rounded-full transition ${!isJoining ? 'bg-yellow-500 text-gray-900 font-bold' : 'text-gray-300'}`}>Nieuw Team</button><button onClick={() => setIsJoining(true)} className={`w-1/2 p-2 rounded-full transition ${isJoining ? 'bg-yellow-500 text-gray-900 font-bold' : 'text-gray-300'}`}>Team Joinen</button></div><form onSubmit={handleSubmit} className="space-y-4"><input id="name" type="text" value={name} onChange={(e) => setName(e.target.value)} className="mt-1 block w-full px-3 py-2 bg-gray-700 border border-gray-600 rounded-md text-white focus:outline-none focus:ring-2 focus:ring-yellow-500" placeholder="Jouw Naam" required />{isJoining && <input id="teamId" type="text" value={teamId} onChange={(e) => setTeamId(e.target.value.toUpperCase())} className="mt-1 block w-full px-3 py-2 bg-gray-700 border border-gray-600 rounded-md text-white focus:outline-none focus:ring-2 focus:ring-yellow-500" placeholder="Team ID" required />}{error && <p className="text-red-400 text-sm text-center">{error}</p>}<button type="submit" disabled={loading} className="w-full py-3 px-4 bg-yellow-500 text-gray-900 font-bold rounded-md hover:bg-yellow-400 transition disabled:bg-gray-500">{loading ? 'Bezig...' : (isJoining ? 'Join!' : 'Start!')}</button></form></div></div>;
+
+        }
+
+        function Dashboard({ user, userData, teamData, onNavigate, updateScore, batchUpdateScores }) {
+
+            const { triggerElement } = useEffects();
+
+            const [copied, setCopied] = useState(false);
+
+            const [joke, setJoke] = useState('');
+
+            const [fact, setFact] = useState('');
+
+            const [randomEvent, setRandomEvent] = useState(null);
+
+            const [isFlipped, setIsFlipped] = useState(false);
+
+            const [shuffledButtons, setShuffledButtons] = useState(null);
+
+            const [beerButtonsDisabled, setBeerButtonsDisabled] = useState(false);
+
+            const teamNames = teamData?.members?.map(m => m.name) || ["Een vriend"];
+
+            const copyToClipboard = () => {
+
+                const textToCopy = teamData.id;
+
+                const textArea = document.createElement("textarea");
+
+                textArea.value = textToCopy;
+
+                document.body.appendChild(textArea);
+
+                textArea.select();
+
+                document.execCommand('copy');
+
+                document.body.removeChild(textArea);
+
+                setCopied(true);
+
+                setTimeout(() => setCopied(false), 2000);
+
+            };
+
+            if (!teamData) return <div className="text-center p-8">Teamgegevens laden...</div>;
+
+            const sortedMembers = [...(teamData.members || [])].sort((a, b) => b.score - a.score);
+
+            const today = getTodayString();
+
+            const plays = userData.minigamePlays || {};
+
+            const canPlay = (gameName) => { const gp = plays[gameName] || {}; return gp.lastPlayed !== today || gp.count < 2; };
+
+            const getPlaysLeft = (gameName) => { const gp = plays[gameName] || {}; if (gp.lastPlayed !== today) return 2; return Math.max(0, 2 - gp.count); };
+
+            const minigames = [{ id: 'slotMachine', name: 'Slot Machine' }, { id: 'beerPong', name: 'Bierpong' }, { id: 'barrelSlide', name: 'Bierfust Schuiven' }, { id: 'tapKoning', name: 'Tap Koning' }, { id: 'beerFeed', name: 'Bier Voeren'}, { id: 'adtjeKratje', name: 'Adtje Kratje'}];
+
+            const financeApps = [{ id: 'beerMarket', name: 'Bier-Beurs' }];
+
+            const datingApps = [{ id: 'tinder', name: 'Tinder' }, { id: 'grindr', name: 'Grindr' }];
+
+            const handleAddBeer = () => { updateScore(1); if (Math.random() < 0.2) triggerElement(Math.random() < 0.5 ? 'vagina' : 'boobs'); };
+
+            const handleSpecialBeer = () => { updateScore(3); triggerElement('dwarf'); };
+
+            const handleFireworks = () => { triggerElement('penis_firework', 20); triggerElement('boobs_firework', 20); triggerElement('vagina_firework', 20); };
+
+            const showJoke = () => {
+
+                const jokes = ["Wat is de overeenkomst tussen een clitoris en een mening? Iedere man heeft er schijt aan.","Waarom hebben vrouwen geen piemel? Ze zouden er toch niet mee om kunnen gaan.","Wat is de overeenkomst tussen [NAAM1] en een hoer? Ze liggen allebei voor geld op hun rug.","Het is groen en het weegt niet veel? Lichte Vagina.","Waarom kan [NAAM1] niet klaarkomen? Omdat [NAAM2] er nooit is als hij hem nodig heeft.","Wat is de beste openingszin van [NAAM1]? 'Ruikt dit doekje naar chloroform?'","Wat zegt de ene bil tegen de andere? 'Wat een klote sfeer hier tussen ons in.'","Ik heb een teelbal van glas. Puur voor de kijk-eieren.","[NAAM1] is zo lelijk, als hij in de spiegel kijkt, zegt de spiegel 'ik ben er even niet'.","Wat is het toppunt van geduld? Een maagd van 80 die op haar eerste keer wacht.","Wat is de overeenkomst tussen een vrouw en een orkaan? Ze komen allebei schreeuwend en nat, en als ze weggaan nemen ze je huis en je auto mee.","Waarom zijn de meeste vrouwelijke chefs zo slecht? Omdat ze altijd denken dat 2 minuten genoeg is voor een eitje.", "Wat is de overeenkomst tussen een lijk en een fles bier? Vanaf de hals is er geen inhoud meer.", "Wat is het toppunt van optimisme? Twee homo's die een kinderwagen kopen.", "Komt een man bij de dokter. 'Dokter, ik denk dat ik een condoom heb ingeslikt.' Zegt de dokter: 'Maakt u zich geen zorgen, dit komt er vanzelf weer uit.' Zegt de man: 'Dat weet ik, maar hoe krijg ik 'm er weer af?'", "Wat is de overeenkomst tussen masturberen en Chinees eten? Je hebt er een uur later alweer zin in."];
+
+                const randomName1 = teamNames[Math.floor(Math.random() * teamNames.length)];
+
+                let randomName2 = teamNames[Math.floor(Math.random() * teamNames.length)];
+
+                while (teamNames.length > 1 && randomName1 === randomName2) { randomName2 = teamNames[Math.floor(Math.random() * teamNames.length)]; }
+
+                let randomJoke = jokes[Math.floor(Math.random() * jokes.length)];
+
+                randomJoke = randomJoke.replace(/\[NAAM1\]/g, randomName1).replace(/\[NAAM2\]/g, randomName2);
+
+                setJoke(randomJoke);
+
+            };
+
+            const showFact = () => {
+
+                const beerFacts = ["De oudste brouwerij ter wereld, Weihenstephan, is in 1040 opgericht.", "Bier is na water en thee de meest gedronken drank ter wereld.", "Tsjechië heeft de hoogste bierconsumptie per hoofd van de bevolking.", "De schuimkraag op bier wordt 'hoofd' genoemd en is belangrijk voor het aroma.", "Cenosillicafobie is de angst voor een leeg bierglas.", "De Vikingen geloofden dat er in Walhalla een reusachtige geit was wiens uiers oneindig veel bier gaven.", "Het sterkste bier ter wereld is 'Snake Venom' met 67.5% alcohol.", "In het oude Egypte werden arbeiders betaald in bier.", "Bier was in de Middeleeuwen vaak veiliger om te drinken dan water.", "Hop, een belangrijk ingrediënt, is familie van de cannabisplant.", "In de 19e eeuw kregen moeders die borstvoeding gaven vaak het advies om bier te drinken om de melkproductie te stimuleren.", "Er is een biersoort die is gebrouwen met baardhaar van de brouwer."];
+
+                const dustinFacts = ["Zijn buik heeft een eigen zwaartekrachtveld.", "Hij denkt dat 'navelstaren' een Olympische sport is.", "Zijn penis is verlegen en speelt verstoppertje.", "Hij heeft een ingebouwde airbag.", "Zijn buik dient als dienblad voor zijn bier.", "Hij is allergisch voor naar beneden kijken.", "Zijn penis is op een geheime missie in de 'Bermudadriehoek'.", "Hij heeft een abonnement op de 'buik van de maand' kalender.", "Zijn buik is een beschermd natuurgebied.", "Hij gebruikt een periscoop om zijn schoenen te zien.", "Zijn penis heeft asiel aangevraagd in een ander land.", "Zijn buik heeft een vetpercentage dat hoger is dan zijn IQ.", "Hij is de uitvinder van de 'buik-selfie'.", "Zijn penis is op wereldreis en stuurt af en toe een kaartje.", "Zijn buik heeft meer rondingen dan een Formule 1 circuit.", "Hij kan zijn eigen tenen niet zien, laat staan iets anders.", "Zijn penis is geëmigreerd naar een warmer klimaat.", "Zijn buik heeft een eigen postcode.", "Hij heeft een VVV-kantoor nodig om zijn eigen onderlichaam te verkennen.", "Zijn penis is undercover gegaan en weigert contact.", "Als zijn buik zou kunnen praten, zou het waarschijnlijk om meer eten vragen.", "Zijn favoriete workout is de 'koelkast-sprint'."];
+
+                const allFacts = [...beerFacts, ...dustinFacts.map(f => `Weetje over Dustin: ${f}`)];
+
+                setFact(allFacts[Math.floor(Math.random() * allFacts.length)]);
+
+            };
+
+            const handleRandomButton = () => {
+
+                const pointChance = Math.random();
+
+                if (pointChance < 0.05) {
+
+                    const points = Math.random() < 0.7 ? 5 : -3;
+
+                    updateScore(points);
+
+                    setRandomEvent({ type: points > 0 ? '+5' : '-3' });
+
+                    setTimeout(() => setRandomEvent(null), 3000);
+
+                    return;
+
+                }
+
+                const outcomes = ['error', 'beer_rain', 'giant_penis', 'giant_boobs', 'dancing_penis', 'gnome', 'butt', 'monkey', 'insult', 'team_bonus', 'team_penalty', 'score_thief', 'dilemma', 'screen_flip', 'sekslijn', 'politie_inval', 'vervals_id'];
+
+                const outcome = outcomes[Math.floor(Math.random() * outcomes.length)];
+
+                if (['beer_rain', 'gnome', 'butt', 'monkey'].includes(outcome)) {
+
+                    triggerElement(outcome, outcome === 'beer_rain' ? 30 : 5);
+
+                    return;
+
+                }
+
+                switch (outcome) {
+
+                    case 'error': case 'insult': setRandomEvent({type: outcome}); break;
+
+                    case 'giant_penis': case 'giant_boobs': case 'dancing_penis': case 'sekslijn': setRandomEvent({type: outcome, callState: 'ringing'}); return;
+
+                    case 'team_bonus': {
+
+                        const updates = teamData.members.map(m => ({ uid: m.uid, scoreChange: 5 }));
+
+                        batchUpdateScores(updates);
+
+                        setRandomEvent({ type: 'team_bonus' });
+
+                        break;
+
+                    }
+
+                    case 'team_penalty': {
+
+                        const updates = teamData.members.map(m => ({ uid: m.uid, scoreChange: -5 }));
+
+                        batchUpdateScores(updates);
+
+                        setRandomEvent({ type: 'team_penalty' });
+
+                        break;
+
+                    }
+
+                    case 'screen_flip': {
+
+                        setIsFlipped(true);
+
+                        setRandomEvent({ type: 'screen_flip' });
+
+                        setTimeout(() => setIsFlipped(false), 5000);
+
+                        break;
+
+                    }
+
+                    case 'score_thief': {
+
+                        const otherPlayers = teamData.members.filter(m => m.uid !== user.uid);
+
+                        if (otherPlayers.length > 0) {
+
+                            const victim = otherPlayers[Math.floor(Math.random() * otherPlayers.length)];
+
+                            const points = 5;
+
+                            batchUpdateScores([{ uid: user.uid, scoreChange: points }, { uid: victim.uid, scoreChange: -points }]);
+
+                            setRandomEvent({ type: 'score_thief', victimName: victim.name, points });
+
+                        } else { setRandomEvent({ type: 'insult' }); }
+
+                        break;
+
+                    }
+
+                    case 'dilemma': {
+
+                        const otherPlayers = teamData.members.filter(m => m.uid !== user.uid);
+
+                        if (otherPlayers.length > 0) {
+
+                            const targetPlayer = otherPlayers[Math.floor(Math.random() * otherPlayers.length)];
+
+                            setRandomEvent({ type: 'dilemma', targetPlayer });
+
+                            return;
+
+                        } else { setRandomEvent({ type: 'insult' }); }
+
+                        break;
+
+                    }
+
+                    case 'politie_inval': {
+
+                        setRandomEvent({ type: 'politie_inval' });
+
+                        setBeerButtonsDisabled(true);
+
+                        setTimeout(() => {
+
+                            setRandomEvent(null);
+
+                            setBeerButtonsDisabled(false);
+
+                        }, 10000);
+
+                        return;
+
+                    }
+
+                    case 'vervals_id': {
+
+                        const rightColumnButtons = [
+
+                            <div className="p-6 bg-gray-800 rounded-2xl shadow-lg"><h3 className="text-xl font-bold mb-4">Moppentrommel</h3><div className="bg-gray-700 p-4 rounded-lg min-h-[100px] flex items-center justify-center text-center"><p>{joke || 'Klik voor een schunnige mop...'}</p></div><button onClick={showJoke} className="mt-4 w-full py-2 bg-blue-600 text-white font-bold rounded-lg hover:bg-blue-500 transition">Nieuwe Mop</button></div>,
+
+                            <div className="p-6 bg-gray-800 rounded-2xl shadow-lg"><h3 className="text-xl font-bold mb-4">Pils Borie Vertelt</h3><div className="bg-gray-700 p-4 rounded-lg min-h-[100px] flex items-center justify-center text-center"><p>{fact || 'Klik voor een bier-weetje...'}</p></div><button onClick={showFact} className="mt-4 w-full py-2 bg-teal-600 text-white font-bold rounded-lg hover:bg-teal-500 transition">Nieuw Weetje</button></div>,
+
+                            <div className="p-6 bg-gray-800 rounded-2xl shadow-lg"><h3 className="text-xl font-bold mb-4 flex items-center"><HeartIcon className="mr-2 text-pink-400"/>Dating Apps</h3><div className="space-y-3">{datingApps.map(app => <button key={app.id} onClick={() => onNavigate(app.id)} className="w-full flex justify-between items-center text-left p-4 bg-gray-700 hover:bg-gray-600 rounded-lg transition"><span className="font-semibold">{app.name}</span><span className="text-sm font-bold px-2 py-1 rounded-full bg-yellow-500 text-gray-900">∞</span></button>)}</div></div>,
+
+                            <div className="p-6 bg-gray-800 rounded-2xl shadow-lg flex space-x-2"><button onClick={handleFireworks} className="w-full py-2 bg-purple-600 text-white font-bold rounded-lg hover:bg-purple-500 transition">Vuurwerk!</button><button onClick={handleRandomButton} className="w-full py-2 bg-indigo-600 text-white font-bold rounded-lg hover:bg-indigo-500 transition">Druk Hier!</button></div>
+
+                        ];
+
+                        setShuffledButtons(rightColumnButtons.sort(() => Math.random() - 0.5));
+
+                        setRandomEvent({ type: 'vervals_id' });
+
+                        setTimeout(() => {
+
+                            setRandomEvent(null);
+
+                            setShuffledButtons(null);
+
+                        }, 8000);
+
+                        return;
+
+                    }
+
+                }
+
+                setTimeout(() => setRandomEvent(null), 3000);
+
+            };
+
+            const handleFristi = () => {
+
+                if (Math.random() < 0.1) {
+
+                    setRandomEvent({type: 'error'});
+
+                    setTimeout(() => setRandomEvent(null), 3000);
+
+                    return;
+
+                }
+
+                const points = Math.random() < 0.5 ? Math.floor(Math.random() * 21) - 10 : (Math.random() < 0.5 ? 1000000 : -10000000);
+
+                updateScore(points);
+
+                setRandomEvent({type: points >= 0 ? '+points' : '-points', points: Math.abs(points)});
+
+                setTimeout(() => setRandomEvent(null), 2000);
+
+            };
+
+            const renderRandomEvent = () => {
+
+                if (!randomEvent) return null;
+
+                const insults = ["Je bent zo nutteloos als een A in 'bier'.", "Zelfs je schaduw wil niet met je gezien worden.", "Je IQ is lager dan de temperatuur in een vriezer.", "Je bent het levende bewijs dat God ook een gevoel voor humor heeft."];
+
+                const baseClasses = "fixed inset-0 z-50 flex items-center justify-center p-4 text-center font-bold text-white text-3xl";
+
+                switch (randomEvent.type) {
+
+                    case 'error': return <div className="fixed inset-0 bg-blue-900 text-white z-50 flex flex-col items-center justify-center"><h1 className="text-4xl font-mono">FATAL ERROR</h1><p className="mt-4">Just kidding, loser.</p></div>;
+
+                    case 'giant_penis': return <div onClick={() => setRandomEvent(null)} className="fixed inset-0 bg-black/80 z-50 flex items-center justify-center cursor-pointer"><div className="w-[90vw] h-[90vh]"><PenisSVG color="#fecaca" /></div></div>;
+
+                    case 'giant_boobs': return <div onClick={() => setRandomEvent(null)} className="fixed inset-0 bg-black/80 z-50 flex items-center justify-center cursor-pointer"><div className="w-[90vw] h-[90vh]"><BoobsSVG color="#fca5a5" /></div></div>;
+
+                    case 'dancing_penis': return <div onClick={() => setRandomEvent(null)} className="fixed inset-0 bg-black/80 z-50 flex items-center justify-center cursor-pointer"><div className="w-1/2 h-1/2" style={{animation: 'dancing-penis 2s ease-in-out infinite'}}><PenisSVG color="#fecaca" /></div></div>;
+
+                    case 'insult': return <div className={`${baseClasses} bg-black/80 text-red-500`}>{insults[Math.floor(Math.random() * insults.length)]}</div>;
+
+                    case '+points': return <div className={`${baseClasses} bg-black/80 text-green-400`}>+{randomEvent.points.toLocaleString('nl-NL')} PUNTEN!</div>;
+
+                    case '-points': return <div className={`${baseClasses} bg-black/80 text-red-400`}>-{randomEvent.points.toLocaleString('nl-NL')} PUNTEN!</div>;
+
+                    case '+5': return <div className={`${baseClasses} bg-black/80 text-green-400`}>+5 PUNTEN!</div>;
+
+                    case '-3': return <div className={`${baseClasses} bg-black/80 text-red-400`}>-3 PUNTEN!</div>;
+
+                    case 'team_bonus': return <div className={`${baseClasses} bg-green-600/80`}>TEAM BONUS! Iedereen krijgt 5 punten!</div>;
+
+                    case 'team_penalty': return <div className={`${baseClasses} bg-red-600/80`}>TEAM PENALTY! Iedereen verliest 5 punten!</div>;
+
+                    case 'screen_flip': return <div className={`${baseClasses} bg-purple-600/80`}>SCREEN FLIP!</div>;
+
+                    case 'score_thief': return <div className={`${baseClasses} bg-indigo-600/80`}>PUNTENDIEF! Je steelt {randomEvent.points} punten van {randomEvent.victimName}!</div>;
+
+                    case 'dilemma': {
+
+                        const handleChoice1 = () => { batchUpdateScores([{ uid: user.uid, scoreChange: -5 }]); setRandomEvent(null); };
+
+                        const handleChoice2 = () => { batchUpdateScores([{ uid: randomEvent.targetPlayer.uid, scoreChange: 3 }]); setRandomEvent(null); };
+
+                        return (
+
+                            <div className="fixed inset-0 bg-black/90 z-50 flex items-center justify-center p-4">
+
+                                <div className="bg-gray-800 p-8 rounded-lg text-center shadow-2xl">
+
+                                    <h3 className="text-2xl font-bold mb-4 text-yellow-400">Dilemma!</h3>
+
+                                    <p className="mb-6 text-gray-300">Maak een keuze, snel!</p>
+
+                                    <div className="flex flex-col sm:flex-row gap-4">
+
+                                        <button onClick={handleChoice1} className="bg-red-600 hover:bg-red-500 text-white font-bold py-3 px-6 rounded-lg transition-transform transform hover:scale-105">Verlies 5 punten</button>
+
+                                        <button onClick={handleChoice2} className="bg-green-600 hover:bg-green-500 text-white font-bold py-3 px-6 rounded-lg transition-transform transform hover:scale-105">Geef {randomEvent.targetPlayer.name} 3 punten</button>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        );
+
+                    }
+
+                    case 'sekslijn': {
+
+                        const handleAnswer = () => {
+
+                            setRandomEvent(prev => ({ ...prev, callState: 'answered' }));
+
+                            setTimeout(() => setRandomEvent(null), 4000);
+
+                        };
+
+                        return (
+
+                            <div className="fixed inset-0 bg-black/90 z-50 flex items-center justify-center p-4">
+
+                                <div className="bg-gray-800 p-8 rounded-lg text-center shadow-2xl">
+
+                                    {randomEvent.callState === 'ringing' ? (
+
+                                        <>
+
+                                            <h3 className="text-2xl font-bold mb-4 text-red-500 animate-pulse">INkomend Gesprek...</h3>
+
+                                            <p className="text-lg text-gray-300">06-12345678 (Sletlijn Express)</p>
+
+                                            <button onClick={handleAnswer} className="mt-6 bg-green-600 hover:bg-green-500 text-white font-bold py-3 px-6 rounded-lg">Opnemen</button>
+
+                                        </>
+
+                                    ) : (
+
+                                        <>
+
+                                            <h3 className="text-2xl font-bold mb-4 text-pink-400">"Hallo met Omri..."</h3>
+
+                                            <p className="text-lg text-gray-300">"...ik wilde even vragen of je nog data voor me hebt."</p>
+
+                                        </>
+
+                                    )}
+
+                                </div>
+
+                            </div>
+
+                        );
+
+                    }
+
+                    case 'politie_inval': return <div className="fixed inset-0 z-50 flex flex-col items-center justify-center p-4 text-center font-black text-white text-5xl" style={{ animation: 'police-flash 0.5s infinite' }}><p className="drop-shadow-lg">POLITIE-INVAL!</p><p className="text-2xl mt-4">VERSTOP HET BIER!</p></div>;
+
+                    case 'vervals_id': return <div className="fixed inset-0 bg-black/80 z-50 flex items-center justify-center p-4"><div className="bg-pink-200 w-full max-w-md rounded-lg p-4 shadow-lg border-4 border-pink-400 font-mono text-black relative"><h2 className="text-center font-bold text-xl">RIJBEWIJS</h2><div className="flex mt-2"><img src={`https://placehold.co/100x120/ccc/000?text=PASFOTO`} alt="pasfoto" className="border-2 border-gray-500"/><div className="ml-4 text-sm"><p>NAAM: McLovin</p><p>GEB: 03/06/1981</p><p>LENGTE: 1.69m</p><p>GESLACHT: Ja</p><p>VERVALT: Nooit</p></div></div></div></div>;
+
+                    default: return null;
+
+                }
+
+            };
+
+            return (<div className="transition-transform duration-500" style={{ transform: isFlipped ? 'rotate(180deg)' : 'none' }}>
+
+                {renderRandomEvent()}
+
+                <header className="text-center space-y-2"><h1 className="text-5xl font-extrabold text-yellow-400 tracking-tight">Bier Battle</h1><div className="inline-flex items-center space-x-2 bg-gray-800 px-4 py-2 rounded-full"><span className="font-semibold text-gray-300">Team ID:</span><span className="font-bold text-white">{teamData.id}</span><button onClick={copyToClipboard} className="text-yellow-400 hover:text-yellow-300">{copied ? 'Gekopieerd!' : <CopyIcon />}</button></div></header>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mt-8">
+
+                    <div className="space-y-6">
+
+                        <div className="p-6 bg-gray-800 rounded-2xl shadow-lg text-center"><h2 className="text-2xl font-bold text-white">Hallo, {userData.name}!</h2><div className="flex justify-center items-baseline space-x-4"><p className="text-6xl font-bold text-yellow-400 my-4">{userData.score || 0}</p><p className="text-2xl font-bold text-pink-400">Gayscore: {userData.gayScore || 0}</p></div><div className="flex space-x-2"><button onClick={handleAddBeer} disabled={beerButtonsDisabled} className="w-full py-3 bg-green-600 text-white font-bold rounded-xl hover:bg-green-500 transition disabled:bg-gray-500">Pilsje</button><button onClick={handleSpecialBeer} disabled={beerButtonsDisabled} className="w-full py-3 bg-yellow-600 text-white font-bold rounded-xl hover:bg-yellow-500 transition disabled:bg-gray-500">Speciaalbier</button><button onClick={handleFristi} disabled={beerButtonsDisabled} className="w-full py-3 bg-pink-500 text-white font-bold rounded-xl hover:bg-pink-400 transition disabled:bg-gray-500">Fristi</button></div></div>
+
+                        <div className="p-6 bg-gray-800 rounded-2xl shadow-lg"><h3 className="text-xl font-bold mb-4 flex items-center"><GamepadIcon className="mr-2 text-yellow-400"/>Minigames</h3><div className="space-y-3">{minigames.map(game => <button key={game.id} onClick={() => onNavigate(game.id)} disabled={!canPlay(game.id)} className="w-full flex justify-between items-center text-left p-4 bg-gray-700 hover:bg-gray-600 rounded-lg transition disabled:bg-gray-700/50 disabled:cursor-not-allowed"><span className="font-semibold">{game.name}</span><span className={`text-sm font-bold px-2 py-1 rounded-full ${canPlay(game.id) ? 'bg-yellow-500 text-gray-900' : 'bg-red-500 text-white'}`}>{getPlaysLeft(game.id)+'x'}</span></button>)}</div></div>
+
+                        <div className="p-6 bg-gray-800 rounded-2xl shadow-lg"><h3 className="text-xl font-bold mb-4 flex items-center"><TrendingUpIcon className="mr-2 text-green-400"/>Financiën</h3><div className="space-y-3">{financeApps.map(app => <button key={app.id} onClick={() => onNavigate(app.id)} className="w-full flex justify-between items-center text-left p-4 bg-gray-700 hover:bg-gray-600 rounded-lg transition"><span className="font-semibold">{app.name}</span><span className="text-sm font-bold px-2 py-1 rounded-full bg-yellow-500 text-gray-900">Live</span></button>)}</div></div>
+
+                    </div>
+
+                    <div className="space-y-6 relative">
+
+                        {shuffledButtons ? (
+
+                            shuffledButtons.map((button, index) => <div key={index} className="absolute transition-all duration-500" style={{ top: `${Math.random() * 80}%`, left: `${Math.random() * 60}%`, animation: 'shake-and-move 0.5s infinite' }}>{button}</div>)
+
+                        ) : (
+
+                            <>
+
+                                <div className="p-6 bg-gray-800 rounded-2xl shadow-lg"><h3 className="text-2xl font-bold mb-4 flex items-center"><TrophyIcon className="mr-2 text-yellow-400"/>Leaderboard</h3><div className="space-y-3">{sortedMembers.map((member, index) => <div key={member.uid} className={`flex items-center justify-between p-3 rounded-lg ${member.uid === user.uid ? 'bg-yellow-500/20 border-2 border-yellow-500' : 'bg-gray-700'}`}><div className="flex items-center"><span className="text-lg font-bold w-8">{index + 1}.</span><span className={`font-semibold ${member.uid === user.uid ? 'text-yellow-300' : 'text-white'}`}>{member.name}</span></div><span className="text-xl font-bold text-yellow-400">{member.score}</span></div>)}</div></div>
+
+                                <div className="p-6 bg-gray-800 rounded-2xl shadow-lg"><h3 className="text-xl font-bold mb-4">Moppentrommel</h3><div className="bg-gray-700 p-4 rounded-lg min-h-[100px] flex items-center justify-center text-center"><p>{joke || 'Klik voor een schunnige mop...'}</p></div><button onClick={showJoke} className="mt-4 w-full py-2 bg-blue-600 text-white font-bold rounded-lg hover:bg-blue-500 transition">Nieuwe Mop</button></div>
+
+                                <div className="p-6 bg-gray-800 rounded-2xl shadow-lg"><h3 className="text-xl font-bold mb-4">Pils Borie Vertelt</h3><div className="bg-gray-700 p-4 rounded-lg min-h-[100px] flex items-center justify-center text-center"><p>{fact || 'Klik voor een bier-weetje...'}</p></div><button onClick={showFact} className="mt-4 w-full py-2 bg-teal-600 text-white font-bold rounded-lg hover:bg-teal-500 transition">Nieuw Weetje</button></div>
+
+                                <div className="p-6 bg-gray-800 rounded-2xl shadow-lg"><h3 className="text-xl font-bold mb-4 flex items-center"><HeartIcon className="mr-2 text-pink-400"/>Dating Apps</h3><div className="space-y-3">{datingApps.map(app => <button key={app.id} onClick={() => onNavigate(app.id)} className="w-full flex justify-between items-center text-left p-4 bg-gray-700 hover:bg-gray-600 rounded-lg transition"><span className="font-semibold">{app.name}</span><span className="text-sm font-bold px-2 py-1 rounded-full bg-yellow-500 text-gray-900">∞</span></button>)}</div></div>
+
+                                <div className="p-6 bg-gray-800 rounded-2xl shadow-lg flex space-x-2"><button onClick={handleFireworks} className="w-full py-2 bg-purple-600 text-white font-bold rounded-lg hover:bg-purple-500 transition">Vuurwerk!</button><button onClick={handleRandomButton} className="w-full py-2 bg-indigo-600 text-white font-bold rounded-lg hover:bg-indigo-500 transition">Druk Hier!</button></div>
+
+                            </>
+
+                        )}
+
+                    </div>
+
+                </div>
+
+            </div>);
+
+        }
+
+        function TinderGame({ onBack, onGameEnd, onGayScoreUpdate }) {
+
+            const { triggerElement } = useEffects();
+
+            const [profile, setProfile] = useState(null);
+
+            const [gameState, setGameState] = useState('swiping');
+
+            const [result, setResult] = useState(null);
+
+            const omriProfile = { name: "Anoniempje", age: 28, bio: "Ik ben hier niet voor de liefde, maar voor de data. Ik hou van kleine pieren en grote dromen. Swipe rechts als je data wilt doneren aan mijn... onderzoek.", kinderwens: "Alleen als het een database is.", favorietBiertje: "Wat mijn proefpersonen drinken.", isOmri: true };
+
+            const profiles = [
+
+                { name: "Chantal", age: 24, bio: "Ik lijk misschien onschuldig, maar schijn bedriegt. Ik zoek een man die mijn rekeningen kan betalen.", kinderwens: "Ja, een heel elftal!", favorietBiertje: "Karmeliet Tripel" },
+
+                { name: "Sletlana", age: 23, bio: "Mijn knieën zijn niet het enige dat makkelijk open gaat. Zoek geen relatie, wel een volle... koelkast. Jij betaalt, ik bepaal.", kinderwens: "Alleen als je een sugar daddy bent.", favorietBiertje: "Champagne, maar een Flügel op z'n tijd kan ook." },
+
+                omriProfile,
+
+                { name: "Foute Fiona", age: 35, bio: "Getrouwd, maar verveeld. Mijn man is op zakenreis, dus wie is mijn zakenpartner voor vanavond? Discretie is een must, een dikke... portemonnee een pre.", kinderwens: "Heb er al twee, die zien toch niks.", favorietBiertje: "Alles wat jij betaalt." },
+
+            ];
+
+            const generateProfile = useCallback(() => {
+
+                const randomProfile = profiles[Math.floor(Math.random() * profiles.length)];
+
+                setProfile({ ...randomProfile, imageSeed: Math.floor(Math.random()*16777215).toString(16) });
+
+                setGameState('swiping');
+
+                setResult(null);
+
+            }, []);
+
+            useEffect(() => { generateProfile(); }, [generateProfile]);
+
+            const handleSwipe = (direction) => {
+
+                if (gameState !== 'swiping') return;
+
+                if (direction === 'left') {
+
+                    generateProfile();
+
+                    return;
+
+                }
+
+                if (profile.isOmri) {
+
+                    triggerElement('rainbow_rain', 40);
+
+                    onGayScoreUpdate(50);
+
+                    setResult({ type: 'omri_match' });
+
+                    setGameState('result');
+
+                    return;
+
+                }
+
+                const isMatch = Math.random() < 0.1;
+
+                if (isMatch) {
+
+                    setResult({ type: 'match', points: 10 });
+
+                    onGameEnd(10);
+
+                } else {
+
+                    setResult({ type: 'rejection', points: -2 });
+
+                    onGameEnd(-2);
+
+                }
+
+                setGameState('result');
+
+            };
+
+            if (!profile) return <GameContainer title="Tinder" onBack={onBack}>Laden...</GameContainer>;
+
+            return (
+
+                <GameContainer title="Tinder" onBack={onBack}>
+
+                    <div className="bg-white rounded-lg w-full max-w-sm overflow-hidden text-black shadow-2xl">
+
+                        <img src={`https://placehold.co/600x800/${profile.imageSeed}/fff?text=${profile.name.replace(' ', '+')}`} alt={profile.name} className="w-full h-96 object-cover" />
+
+                        <div className="p-4">
+
+                            <h2 className="text-2xl font-bold">{profile.name}, {profile.age}</h2>
+
+                            <p className="text-gray-800 italic mt-2 min-h-[50px]">"{profile.bio}"</p>
+
+                            <div className="mt-4 text-sm text-gray-700 space-y-1 border-t pt-2">
+
+                                <p><span className="font-bold">Kinderwens:</span> {profile.kinderwens}</p>
+
+                                <p><span className="font-bold">Favoriete biertje:</span> {profile.favorietBiertje}</p>
+
+                            </div>
+
+                        </div>
+
+                        {gameState === 'swiping' && (
+
+                            <div className="flex justify-around p-4 bg-gray-100">
+
+                                <button onClick={() => handleSwipe('left')} className="w-20 h-20 flex items-center justify-center rounded-full border-4 border-red-500 text-red-500 text-5xl font-bold transition-transform transform hover:scale-110">×</button>
+
+                                <button onClick={() => handleSwipe('right')} className="w-20 h-20 flex items-center justify-center rounded-full border-4 border-green-500 text-green-500 text-5xl font-bold transition-transform transform hover:scale-110">✓</button>
+
+                            </div>
+
+                        )}
+
+                        {gameState === 'result' && (
+
+                            <div className="p-4 text-center">
+
+                                {result.type === 'match' && <h3 className="text-2xl font-bold text-green-500">It's a Match!</h3>}
+
+                                {result.type === 'rejection' && <h3 className="text-2xl font-bold text-red-500">Afwijzing!</h3>}
+
+                                {result.type === 'omri_match' && <h3 className="text-2xl font-bold text-pink-500">ONTMASKERD!</h3>}
+
+                                {result.type === 'omri_match' ? (
+
+                                    <p className="text-xl font-semibold text-pink-600">+50 Gayscore!</p>
+
+                                ) : (
+
+                                    <p className={`text-xl font-semibold ${result.points > 0 ? 'text-green-600' : 'text-red-600'}`}>
+
+                                        {result.points > 0 ? `+${result.points}` : result.points} punten
+
+                                    </p>
+
+                                )}
+
+                                <button onClick={generateProfile} className="mt-4 w-full bg-blue-500 text-white font-bold py-2 rounded-lg">Volgend Profiel</button>
+
+                            </div>
+
+                        )}
+
+                    </div>
+
+                </GameContainer>
+
+            );
+
+        }
+
+        function GrindrProfile({ onClose, friends, matches }) {
+
+            const bios = [ "Op zoek naar een stevige vent voor stevige avonturen. Moet van beren houden.", "Discreet, mannelijk en op zoek naar hetzelfde. Geen drama.", "Mijn achterdeur staat altijd op een kiertje.", "Ik ben de 'kleine lepel' die je nooit wist dat je nodig had.", "Top of bottom? Ik ben een stopcontact, steek erin en zie wat er gebeurt.", "Ik zoek een man die net zo sterk is als mijn liefde voor [NAAM].", "Alleen serieuze reacties. Als je niet [NAAM] bent, swipe dan verder.", "Mijn hart klopt alleen voor [NAAM], maar mijn kont is voor iedereen beschikbaar.", "Droom 's nachts over de gespierde armen van [NAAM]." ];
+
+            const [profile, setProfile] = React.useState({bio: bios[0], name: friends[0]});
+
+            React.useEffect(() => {
+
+                const randomName = friends[Math.floor(Math.random() * friends.length)];
+
+                let randomBio = bios[Math.floor(Math.random() * bios.length)];
+
+                randomBio = randomBio.replace(/\[NAAM\]/g, randomName);
+
+                setProfile({bio: randomBio, name: randomName});
+
+            }, [friends]);
+
+            return (
+
+                <div className="fixed inset-0 bg-black/90 z-50 flex items-center justify-center p-4" onClick={onClose}>
+
+                    <div className="bg-black border-2 border-yellow-400 rounded-lg w-full max-w-sm text-white">
+
+                        <div className="p-4 flex items-center space-x-4">
+
+                            <img src={`https://placehold.co/100x100/333/fff?text=Omri`} alt="Omri" className="w-24 h-24 rounded-full border-2 border-gray-500" />
+
+                            <div>
+
+                                <h2 className="text-2xl font-bold">Omri Kleinepier, 28</h2>
+
+                                <p className="text-gray-400">100m verderop</p>
+
+                                {matches && <p className="text-green-400 font-bold">{matches} matches vandaag!</p>}
+
+                            </div>
+
+                        </div>
+
+                        <div className="p-4 border-t border-gray-700">
+
+                            <p>"{profile.bio}"</p>
+
+                            <div className="mt-2 text-sm text-gray-400">
+
+                                <p>1.82m - 85kg - Bear</p>
+
+                                <p>Op zoek naar: Chat, Dates, Fun, {profile.name}</p>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            );
+
+        }
+
+        function GameContainer({ title, children, onBack }) {
+
+            return <div className="flex flex-col items-center justify-center min-h-screen p-4"><button onClick={onBack} className="absolute top-4 left-4 bg-gray-700 px-4 py-2 rounded-lg">&larr; Terug</button><h2 className="text-3xl font-bold text-yellow-400 mb-8">{title}</h2>{children}</div>;
+
+        }
+
+        function SlotMachineGame({ onBack, onGameEnd }) {
+
+            const { triggerElement } = useEffects();
+
+            const symbols = ['🍺', '🍻', '🥤'];
+
+            const [reels, setReels] = React.useState([0, 1, 2]);
+
+            const [spinning, setSpinning] = React.useState(false);
+
+            const [result, setResult] = React.useState(null);
+
+            const spin = () => {
+
+                if (spinning) return;
+
+                if (Math.random() < 0.1) triggerElement(Math.random() < 0.5 ? 'penis' : 'boobs');
+
+                setSpinning(true);
+
+                setResult(null);
+
+                let spinCount = 0;
+
+                const interval = setInterval(() => {
+
+                    setReels([Math.floor(Math.random() * 3), Math.floor(Math.random() * 3), Math.floor(Math.random() * 3)]);
+
+                    spinCount++;
+
+                    if (spinCount > 20) {
+
+                        clearInterval(interval);
+
+                        const finalReels = [Math.floor(Math.random() * 3), Math.floor(Math.random() * 3), Math.floor(Math.random() * 3)];
+
+                        setReels(finalReels);
+
+                        let points = 0;
+
+                        let message = "Helaas, geen punten.";
+
+                        if (finalReels[0] === finalReels[1] && finalReels[1] === finalReels[2]) {
+
+                            points = finalReels[0] === 0 ? 25 : finalReels[0] === 1 ? 15 : 5;
+
+                            message = `JACKPOT! +${points} punten!`;
+
+                            triggerElement('coin_rain', 20);
+
+                        } else if (finalReels[0] === finalReels[1] || finalReels[1] === finalReels[2]) {
+
+                            points = finalReels[1] === 0 ? 3 : finalReels[1] === 1 ? 2 : 0;
+
+                            if (points > 0) message = `Leuk! +${points} punten!`;
+
+                        }
+
+                        setResult(message);
+
+                        onGameEnd(points, 'slotMachine');
+
+                        setSpinning(false);
+
+                    }
+
+                }, 100);
+
+            };
+
+            return <GameContainer title="Slot Machine" onBack={onBack}>
+
+                <div className="flex space-x-4 bg-gray-800 p-4 rounded-lg">
+
+                    {reels.map((s_idx, i) => <div key={i} className="w-24 h-24 bg-gray-200 rounded-md flex items-center justify-center text-6xl">{symbols[s_idx]}</div>)}
+
+                </div>
+
+                <button onClick={spin} disabled={spinning} className="mt-8 py-4 px-8 bg-yellow-500 text-gray-900 font-bold rounded-xl text-2xl hover:bg-yellow-400 transition disabled:bg-gray-500">{spinning ? 'Draaien...' : 'SPIN!'}</button>
+
+                {result && <p className="mt-4 text-xl font-bold">{result}</p>}
+
+            </GameContainer>;
+
+        }
+
+        function BeerPongGame({ onBack, onGameEnd, userData }) {
+
+            const { triggerElement } = useEffects();
+
+            const [gameState, setGameState] = useState({ balls: 3, cups: Array(10).fill(false), winCup: -1, status: 'new', msg: '' });
+
+            const setupGame = useCallback(() => {
+
+                const plays = userData.minigamePlays?.beerPong || {count: 0, lastPlayed: ''};
+
+                const today = getTodayString();
+
+                const playsToday = plays.lastPlayed === today ? plays.count : 0;
+
+                if (playsToday >= 2) {
+
+                    setGameState({ balls: 0, cups: Array(10).fill(false), winCup: -1, status: 'limit', msg: 'Je kunt dit vandaag niet meer spelen.' });
+
+                    return;
+
+                }
+
+                setGameState({ balls: 3, cups: Array(10).fill(false), winCup: Math.floor(Math.random() * 10), status: 'playing', msg: 'Vind de winnende beker!' });
+
+            }, [userData]);
+
+            useEffect(() => { setupGame(); }, [setupGame]);
+
+            const throwBall = (index) => {
+
+                if (gameState.status !== 'playing' || gameState.cups[index]) return;
+
+                if (Math.random() < 0.1) triggerElement('vagina');
+
+                const { balls, winCup } = gameState;
+
+                let newStatus = gameState.status, newMsg = '', pts = 0;
+
+                const newCups = [...gameState.cups];
+
+                newCups[index] = true;
+
+                if (index === winCup) {
+
+                    newStatus = 'won';
+
+                    pts = 20;
+
+                    newMsg = `RAAK! Je wint ${pts} punten!`;
+
+                    onGameEnd(pts, 'beerPong');
+
+                } else if (balls - 1 === 0) {
+
+                    newStatus = 'lost';
+
+                    pts = 0;
+
+                    newMsg = `Helaas, geen punten. De winnende beker was #${winCup + 1}.`;
+
+                    onGameEnd(pts, 'beerPong');
+
+                }
+
+                setGameState(p => ({ ...p, balls: p.balls - 1, cups: newCups, status: newStatus, msg: newMsg }));
+
+            };
+
+            const Cup = ({ isHit, isWin, revealed, onClick }) => {
+
+                let bgColor = 'bg-red-500';
+
+                if (isHit && !isWin) bgColor = 'bg-gray-600';
+
+                if (revealed && isWin) bgColor = 'bg-yellow-400 animate-pulse';
+
+                return (<div className="flex items-center justify-center"><div onClick={onClick} className={`w-16 h-20 border-b-8 border-red-700 rounded-t-lg cursor-pointer transition-all ${bgColor}`}></div></div>);
+
+            };
+
+            return (
+
+                <GameContainer title="Bierpong" onBack={onBack}>
+
+                    <div className="mb-4 text-center">
+
+                        <p>Ballen: <span className="font-bold text-yellow-400 text-2xl">{gameState.balls}</span></p>
+
+                        <p className="h-6 mt-2 font-semibold">{gameState.msg}</p>
+
+                    </div>
+
+                    <div className="flex flex-col items-center space-y-[-20px]">
+
+                        <div className="flex space-x-2">{[...Array(4)].map((_, i) => <Cup key={i} isHit={gameState.cups[i]} isWin={i === gameState.winCup} revealed={gameState.status !== 'playing'} onClick={() => throwBall(i)} />)}</div>
+
+                        <div className="flex space-x-2">{[...Array(3)].map((_, i) => <Cup key={i+4} isHit={gameState.cups[i+4]} isWin={i+4 === gameState.winCup} revealed={gameState.status !== 'playing'} onClick={() => throwBall(i+4)} />)}</div>
+
+                        <div className="flex space-x-2">{[...Array(2)].map((_, i) => <Cup key={i+7} isHit={gameState.cups[i+7]} isWin={i+7 === gameState.winCup} revealed={gameState.status !== 'playing'} onClick={() => throwBall(i+7)} />)}</div>
+
+                        <div className="flex space-x-2">{[...Array(1)].map((_, i) => <Cup key={i+9} isHit={gameState.cups[i+9]} isWin={i+9 === gameState.winCup} revealed={gameState.status !== 'playing'} onClick={() => throwBall(i+9)} />)}</div>
+
+                    </div>
+
+                    {gameState.status !== 'playing' && gameState.status !== 'new' && (<button onClick={setupGame} className="mt-6 py-2 px-6 bg-blue-500 text-white font-bold rounded-lg">{gameState.status === 'limit' ? 'OK' : 'Nog een keer'}</button>)}
+
+                </GameContainer>
+
+            );
+
+        }
+
+        function BarrelSlideGame({ onBack, onGameEnd }) {
+
+            const { triggerElement } = useEffects();
+
+            const [power, setPower] = React.useState(0);
+
+            const [direction, setDirection] = React.useState('up');
+
+            const [gameState, setGameState] = React.useState('aiming');
+
+            const [result, setResult] = React.useState(null);
+
+            const [wind, setWind] = React.useState(0);
+
+            const barrelRef = React.useRef(null);
+
+            const animationFrameId = React.useRef();
+
+            React.useEffect(() => { reset(); return () => cancelAnimationFrame(animationFrameId.current); }, []);
+
+            React.useEffect(() => {
+
+                if (gameState === 'aiming') {
+
+                    const animatePowerBar = () => {
+
+                        setPower(p => { let n = p; if (direction === 'up') { n += 1.5; if (n >= 100) setDirection('down'); } else { n -= 1.5; if (n <= 0) setDirection('up'); } return Math.max(0, Math.min(100, n)); });
+
+                        animationFrameId.current = requestAnimationFrame(animatePowerBar);
+
+                    };
+
+                    animationFrameId.current = requestAnimationFrame(animatePowerBar);
+
+                } else { cancelAnimationFrame(animationFrameId.current); }
+
+            }, [gameState, direction]);
+
+            const slide = () => {
+
+                if (gameState !== 'aiming') return;
+
+                if (Math.random() < 0.25) triggerElement('boobs');
+
+                setGameState('sliding');
+
+                const finalPower = power + wind;
+
+                const distance = (finalPower / 100) * 85;
+
+                barrelRef.current.style.transition = 'transform 2s cubic-bezier(0.2, 0.8, 0.5, 1)';
+
+                barrelRef.current.style.transform = `translateX(${distance}vw)`;
+
+                setTimeout(() => {
+
+                    let points = 0;
+
+                    const offScreen = distance < 0 || distance > 85;
+
+                    if (!offScreen) {
+
+                        const targetStart = 60, targetEnd = 75;
+
+                        if (distance >= targetStart && distance <= targetEnd) points = 20;
+
+                        else if (distance >= targetStart - 10 && distance <= targetEnd + 10) points = 10;
+
+                        else if (distance >= targetStart - 20 && distance <= targetEnd + 20) points = 5;
+
+                    }
+
+                    setResult({ points, offScreen });
+
+                    onGameEnd(points, 'barrelSlide');
+
+                    setGameState('result');
+
+                }, 2100);
+
+            };
+
+            const reset = () => { if(barrelRef.current) { barrelRef.current.style.transition = 'none'; barrelRef.current.style.transform = 'translateX(0)'; } setGameState('aiming'); setResult(null); setPower(0); setDirection('up'); setWind(Math.floor(Math.random() * 21) - 10); };
+
+            return <GameContainer title="Bierfust Schuiven" onBack={onBack}><div className="w-full max-w-3xl h-24 bg-gray-700 rounded-lg relative overflow-hidden mb-4 p-2 flex items-center border-2 border-gray-600"><div className="absolute h-full bg-green-500/30 flex items-center justify-center font-bold text-xl" style={{ left: '60%', width: '15%' }}><p>20</p></div><div className="absolute h-full bg-yellow-500/30 flex items-center justify-center font-bold" style={{ left: '50%', width: '10%' }}><p>10</p></div><div className="absolute h-full bg-yellow-500/30 flex items-center justify-center font-bold" style={{ left: '75%', width: '10%' }}><p>10</p></div><div className="absolute h-full bg-red-500/30 flex items-center justify-center" style={{ left: '40%', width: '10%' }}><p>5</p></div><div className="absolute h-full bg-red-500/30 flex items-center justify-center" style={{ left: '85%', width: '10%' }}><p>5</p></div><div ref={barrelRef} className="w-12 h-16 bg-yellow-700 rounded-md text-center text-xs flex items-center justify-center shadow-lg border-2 border-yellow-900">FUST</div></div><div className="w-full max-w-xs text-center"><p className="font-semibold mb-2">Wind: <span className={wind > 0 ? 'text-green-400' : 'text-red-400'}>{wind > 0 ? `+${wind}` : wind}</span></p><div className="w-full h-8 bg-gray-600 rounded-lg overflow-hidden border-2 border-gray-500 mb-4"><div className="h-full bg-gradient-to-r from-green-400 to-red-500" style={{ width: `${power}%` }}></div></div>{gameState === 'aiming' && <button onClick={slide} className="py-3 px-8 bg-yellow-500 text-gray-900 font-bold rounded-lg text-xl">SCHUIF!</button>}{gameState === 'sliding' && <p className="text-xl">Schuiven...</p>}{result && <div className="text-center">{result.offScreen ? <div className="flex flex-col items-center"><PenisSVG /><BoobsSVG /><p className="text-2xl font-bold mt-4">MIS! 0 Punten!</p></div> : <p className="text-2xl font-bold">Je scoort {result.points} punten!</p>}<button onClick={reset} className="mt-4 py-2 px-6 bg-blue-500 text-white font-bold rounded-lg">Nog een keer</button></div>}</div></GameContainer>;
+
+        }
+
+        function BeerFeedGame({ onBack, onGameEnd, onDateReward }) {
+
+            const { triggerElement } = useEffects();
+
+            const [clickCount, setClickCount] = useState(0);
+
+            const [explosionLimit] = useState(Math.floor(Math.random() * 10) + 15);
+
+            const [gameState, setGameState] = useState('playing');
+
+            const handleFeed = () => {
+
+                if (gameState !== 'playing') return;
+
+                if (clickCount + 1 >= explosionLimit) {
+
+                    setGameState('exploded');
+
+                    triggerElement('penis', 30);
+
+                    triggerElement('beer_rain', 30);
+
+                    onGameEnd(50, 'beerFeed');
+
+                    setTimeout(() => { onDateReward(); }, 2000);
+
+                } else {
+
+                    setClickCount(c => c + 1);
+
+                }
+
+            };
+
+            const bellyGrowth = clickCount * 15;
+
+            const mouthHappiness = 110 + clickCount * 3;
+
+            const penisScale = Math.max(0.05, 1 - clickCount * 0.06);
+
+            const bellyPath = `M 75 180 C ${50 - bellyGrowth} 250, ${250 + bellyGrowth} 250, 225 180 Z`;
+
+            return (
+
+                <GameContainer title="Bier Voeren" onBack={onBack}>
+
+                    <div className="relative w-80 h-96 flex flex-col items-center justify-center">
+
+                        {gameState === 'playing' ? (
+
+                            <svg viewBox="0 0 300 450" className="w-full h-full">
+
+                                <defs>
+
+                                    <radialGradient id="skinGradient" cx="50%" cy="50%" r="50%" fx="50%" fy="50%">
+
+                                        <stop offset="0%" style={{stopColor: '#fce1c9'}} />
+
+                                        <stop offset="100%" style={{stopColor: '#f2d5b1'}} />
+
+                                    </radialGradient>
+
+                                </defs>
+
+                                <g>
+
+                                    <circle cx="150" cy="100" r="60" fill="url(#skinGradient)" />
+
+                                    <circle cx="130" cy="90" r="6" fill="black" />
+
+                                    <circle cx="170" cy="90" r="6" fill="black" />
+
+                                    <path d={`M 130 115 Q 150 ${mouthHappiness}, 170 115`} stroke="black" fill="none" strokeWidth="3" strokeLinecap="round" />
+
+                                </g>
+
+                                <path d="M 100 160 L 200 160 L 225 180 L 75 180 Z" fill="url(#skinGradient)" />
+
+                                <path d={bellyPath} fill="url(#skinGradient)" style={{ transition: 'd 0.3s ease' }} />
+
+                                <g transform={`translate(125, 330) scale(${penisScale})`} style={{ transition: 'transform 0.3s ease' }}>
+
+                                    <rect x="25" y="0" width="30" height="100" rx="15" fill="#fecaca"/>
+
+                                    <circle cx="20" cy="105" r="20" fill="#fecaca"/>
+
+                                    <circle cx="60" cy="105" r="20" fill="#fecaca"/>
+
+                                </g>
+
+                            </svg>
+
+                        ) : (
+
+                            <div className="text-4xl font-bold text-red-500 animate-ping">BOEM!</div>
+
+                        )}
+
+                    </div>
+
+                    <button onClick={handleFeed} disabled={gameState !== 'playing'} className="mt-8 py-4 px-8 bg-green-600 text-white font-bold rounded-xl text-2xl hover:bg-green-500 transition disabled:bg-gray-500">
+
+                        Voer Bier ({clickCount}/{explosionLimit})
+
+                    </button>
+
+                </GameContainer>
+
+            );
+
+        }
+
+        function AdtjeKratjeGame({ onBack, onGameEnd }) {
+
+            const { triggerElement } = useEffects();
+
+            const [bottles, setBottles] = useState([]);
+
+            const [gameState, setGameState] = useState('ready');
+
+            const startTimeRef = useRef(null);
+
+            const [finalTime, setFinalTime] = useState(0);
+
+            const [points, setPoints] = useState(0);
+
+            const timerRef = useRef(null);
+
+            const [elapsedTime, setElapsedTime] = useState(0);
+
+            const bottleColors = ['bg-green-900 opacity-30', 'bg-green-700', 'bg-green-600', 'bg-green-500'];
+
+            const resetGame = useCallback(() => {
+
+                setBottles(Array(24).fill(0).map(() => Math.ceil(Math.random() * 3)));
+
+                setGameState('ready');
+
+                setFinalTime(0);
+
+                setElapsedTime(0);
+
+                setPoints(0);
+
+                if (timerRef.current) clearInterval(timerRef.current);
+
+            }, []);
+
+            useEffect(() => {
+
+                resetGame();
+
+                return () => {
+
+                    if (timerRef.current) clearInterval(timerRef.current);
+
+                };
+
+            }, [resetGame]);
+
+            const startGame = () => {
+
+                setGameState('playing');
+
+                startTimeRef.current = Date.now();
+
+                timerRef.current = setInterval(() => {
+
+                    setElapsedTime((Date.now() - startTimeRef.current) / 1000);
+
+                }, 100);
+
+            };
+
+            const handleBottleClick = (index) => {
+
+                if (gameState !== 'playing' || bottles[index] === 0) return;
+
+                const newBottles = [...bottles];
+
+                newBottles[index] -= 1;
+
+                setBottles(newBottles);
+
+                if (newBottles.every(b => b === 0)) {
+
+                    clearInterval(timerRef.current);
+
+                    const endTime = Date.now();
+
+                    const timeTaken = (endTime - startTimeRef.current) / 1000;
+
+                    setFinalTime(timeTaken);
+
+                    setGameState('finished');
+
+                    let calculatedPoints = 0;
+
+                    if (timeTaken < 10) calculatedPoints = 30;
+
+                    else if (timeTaken < 15) calculatedPoints = 20;
+
+                    else if (timeTaken < 20) calculatedPoints = 10;
+
+                    else if (timeTaken < 25) calculatedPoints = 5;
+
+                    else calculatedPoints = 1;
+
+                    setPoints(calculatedPoints);
+
+                    onGameEnd(calculatedPoints, 'adtjeKratje');
+
+                    triggerElement('confetti_rain', 100, ['#ef4444', '#f97316']);
+
+                }
+
+            };
+
+            return (
+
+                <GameContainer title="Adtje Kratje" onBack={onBack}>
+
+                    <div className="w-full max-w-md bg-yellow-800 p-4 rounded-lg shadow-lg border-4 border-yellow-900">
+
+                        <div className="grid grid-cols-6 gap-2">
+
+                            {bottles.map((sipsLeft, i) => (
+
+                                <div key={i} onClick={() => handleBottleClick(i)} className={`h-16 rounded-t-full rounded-b-lg border-2 border-green-800 transition-all duration-100 ${sipsLeft > 0 ? 'cursor-pointer' : ''} ${bottleColors[sipsLeft]}`}>
+
+                                </div>
+
+                            ))}
+
+                        </div>
+
+                    </div>
+
+                    <div className="mt-6 text-center h-40 flex flex-col justify-center items-center">
+
+                        {gameState === 'ready' && <button onClick={startGame} className="py-3 px-8 bg-green-600 text-white font-bold rounded-lg text-xl">START!</button>}
+
+                        {gameState === 'playing' && <p className="text-4xl font-mono font-bold text-yellow-400">{elapsedTime.toFixed(2)}s</p>}
+
+                        {gameState === 'finished' && (
+
+                            <div className="space-y-2">
+
+                                <h3 className="text-4xl font-extrabold text-yellow-300 animate-pulse">Adje die gaat neer!</h3>
+
+                                <p className="text-3xl font-bold text-white">{finalTime.toFixed(2)} seconden!</p>
+
+                                <p className="text-2xl font-semibold">Je verdient {points} punten!</p>
+
+                                <button onClick={resetGame} className="mt-4 py-2 px-6 bg-blue-500 text-white font-bold rounded-lg">Speel opnieuw</button>
+
+                            </div>
+
+                        )}
+
+                    </div>
+
+                </GameContainer>
+
+            );
+
+        }
+
+        function BeerMarketGame({ onBack, onGameEnd, userData, user, teamData }) {
+
+            const { db, lib } = useFirebase();
+
+            const { triggerElement } = useEffects();
+
+            const [marketData, setMarketData] = useState(null);
+
+            const [loading, setLoading] = useState(true);
+
+            const [error, setError] = useState('');
+
+            const stocks = ['Heineken', 'Grolsch', 'Hertog Jan', 'La Chouffe', 'Duvel', 'Karmeliet'];
+
+            const updateMarket = useCallback(async () => {
+
+                if (!teamData?.id || !db || !lib) return;
+
+                const marketDocRef = lib.doc(db, `artifacts/${appId}/public/data/teams/${teamData.id}/market/stocks`);
+
+                try {
+
+                    await lib.runTransaction(db, async (transaction) => {
+
+                        const marketDoc = await transaction.get(marketDocRef);
+
+                        const now = Date.now();
+
+                        if (!marketDoc.exists()) {
+
+                            const initialStocks = {
+
+                                'Heineken': { price: 50, trend: 0, prediction: 'Stijgt' }, 'Grolsch': { price: 45, trend: 0, prediction: 'Daalt' },
+
+                                'Hertog Jan': { price: 65, trend: 0, prediction: 'Stijgt' }, 'La Chouffe': { price: 80, trend: 0, prediction: 'Stijgt' },
+
+                                'Duvel': { price: 75, trend: 0, prediction: 'Daalt' }, 'Karmeliet': { price: 85, trend: 0, prediction: 'Stijgt' }
+
+                            };
+
+                            const initialMarket = { lastUpdated: now, stocks: initialStocks };
+
+                            transaction.set(marketDocRef, initialMarket);
+
+                        } else {
+
+                            const data = marketDoc.data();
+
+                            if (now - data.lastUpdated > 2 * 60 * 1000) {
+
+                                const newStocks = { ...data.stocks };
+
+                                for (const stock in newStocks) {
+
+                                    const change = (Math.random() - 0.49) * 20;
+
+                                    const oldPrice = newStocks[stock].price;
+
+                                    const newPrice = Math.max(10, Math.round(oldPrice + change));
+
+                                    const actualTrend = newPrice > oldPrice ? 'Stijgt' : 'Daalt';
+
+                                    const isPredictionCorrect = Math.random() < 0.3;
+
+                                    const prediction = isPredictionCorrect ? actualTrend : (actualTrend === 'Stijgt' ? 'Daalt' : 'Stijgt');
+
+                                    newStocks[stock] = { price: newPrice, trend: newPrice - oldPrice, prediction };
+
+                                }
+
+                                transaction.set(marketDocRef, { lastUpdated: now, stocks: newStocks });
+
+                            }
+
+                        }
+
+                    });
+
+                } catch (e) { console.error("Market update failed: ", e); }
+
+                finally { setLoading(false); }
+
+            }, [teamData?.id, db, lib]);
+
+            useEffect(() => {
+
+                const marketDocRef = lib.doc(db, `artifacts/${appId}/public/data/teams/${teamData.id}/market/stocks`);
+
+                const unsubscribe = lib.onSnapshot(marketDocRef, (doc) => {
+
+                    if (doc.exists()) setMarketData(doc.data());
+
+                });
+
+                updateMarket();
+
+                const interval = setInterval(updateMarket, 60000);
+
+                return () => {
+
+                    unsubscribe();
+
+                    clearInterval(interval);
+
+                };
+
+            }, [updateMarket, teamData.id, db, lib]);
+
+            const handleTrade = async (stock, type, amount) => {
+
+                if (!user || !db || !lib || !marketData) return;
+
+                setError('');
+
+                const userDocRef = lib.doc(db, `artifacts/${appId}/public/data/users`, user.uid);
+
+                const price = marketData.stocks[stock].price;
+
+                const cost = price * amount;
+
+                try {
+
+                    await lib.runTransaction(db, async (transaction) => {
+
+                        const userDoc = await transaction.get(userDocRef);
+
+                        if (!userDoc.exists()) throw new Error("User data not found.");
+
+                        const currentScore = userDoc.data().score || 0;
+
+                        const portfolio = userDoc.data().portfolio || {};
+
+                        const currentShares = portfolio[stock] || 0;
+
+                        if (type === 'buy') {
+
+                            if (currentScore < cost) throw new Error("Niet genoeg punten!");
+
+                            transaction.update(userDocRef, { score: currentScore - cost, [`portfolio.${stock}`]: currentShares + amount });
+
+                            triggerElement('beer_rain', amount * 5);
+
+                        } else {
+
+                            if (currentShares < amount) throw new Error("Niet genoeg aandelen!");
+
+                            transaction.update(userDocRef, { score: currentScore + cost, [`portfolio.${stock}`]: currentShares - amount });
+
+                        }
+
+                    });
+
+                } catch (e) {
+
+                    setError(e.message);
+
+                }
+
+            };
+
+            const portfolioValue = marketData ? Object.entries(userData.portfolio || {}).reduce((acc, [stock, amount]) => {
+
+                return acc + (marketData.stocks[stock]?.price || 0) * amount;
+
+            }, 0) : 0;
+
+            return (
+
+                <GameContainer title="Bier-Beurs" onBack={onBack}>
+
+                    {loading && <p>Beurs aan het laden...</p>}
+
+                    {error && <p className="text-red-500 mb-4">{error}</p>}
+
+                    {marketData && (
+
+                        <div className="w-full max-w-4xl grid grid-cols-1 md:grid-cols-2 gap-8">
+
+                            <div>
+
+                                <h3 className="text-2xl font-bold mb-4 text-yellow-400">Marktkoersen</h3>
+
+                                <div className="space-y-2">
+
+                                    {Object.entries(marketData.stocks).map(([name, data]) => (
+
+                                        <div key={name} className="bg-gray-800 p-3 rounded-lg flex justify-between items-center">
+
+                                            <div>
+
+                                                <p className="font-bold text-lg">{name}</p>
+
+                                                <div className="flex items-center">
+
+                                                    <p className={`text-xl font-bold ${data.trend >= 0 ? 'text-green-400' : 'text-red-400'}`}>{data.price}p</p>
+
+                                                    {data.trend >= 0 ? <TrendingUpIcon className="w-5 h-5 ml-2 text-green-400"/> : <TrendingDownIcon className="w-5 h-5 ml-2 text-red-400"/>}
+
+                                                </div>
+
+                                                <p className="text-xs text-gray-400">Verwachting: {data.prediction}</p>
+
+                                            </div>
+
+                                            <div className="flex space-x-2">
+
+                                                <button onClick={() => handleTrade(name, 'buy', 1)} className="bg-green-600 hover:bg-green-500 text-white font-bold px-3 py-1 rounded">Koop</button>
+
+                                                <button onClick={() => handleTrade(name, 'sell', 1)} className="bg-red-600 hover:bg-red-500 text-white font-bold px-3 py-1 rounded">Verkoop</button>
+
+                                            </div>
+
+                                        </div>
+
+                                    ))}
+
+                                </div>
+
+                            </div>
+
+                            <div>
+
+                                <h3 className="text-2xl font-bold mb-4 text-yellow-400">Jouw Portfolio</h3>
+
+                                <div className="bg-gray-800 p-4 rounded-lg">
+
+                                    <p className="text-lg">Beschikbaar: <span className="font-bold text-yellow-400">{userData.score} punten</span></p>
+
+                                    <p className="text-lg">Portfolio Waarde: <span className="font-bold text-yellow-400">{portfolioValue} punten</span></p>
+
+                                    <hr className="my-3 border-gray-600"/>
+
+                                    <div className="space-y-2">
+
+                                        {Object.entries(userData.portfolio || {}).filter(([_, amount]) => amount > 0).map(([stock, amount]) => (
+
+                                            <div key={stock} className="flex justify-between">
+
+                                                <span>{amount}x {stock}</span>
+
+                                                <span>({(marketData.stocks[stock]?.price || 0) * amount}p)</span>
+
+                                            </div>
+
+                                        ))}
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    )}
+
+                </GameContainer>
+
+            );
+
+        }
+
+        // Placeholder for TapKoningGame if it's missing
+
+        function TapKoningGame({ onBack, onGameEnd }) {
+
+            return (
+
+                <GameContainer title="Tap Koning" onBack={onBack}>
+
+                    <div className="text-center">
+
+                        <p className="text-xl">Dit spel is nog in ontwikkeling!</p>
+
+                        <button onClick={() => onGameEnd(5, 'tapKoning')} className="mt-4 bg-yellow-500 text-gray-900 font-bold py-2 px-4 rounded">Claim 5 bonuspunten</button>
+
+                    </div>
+
+                </GameContainer>
+
+            );
+
+        }
+
+ 
+
+        ReactDOM.render(<App />, document.getElementById('root'));
+
+    </script>
+
+   
+
+    <script type="module">
+
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+
+        import { getAuth, signInAnonymously, onAuthStateChanged, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+
+        import { getFirestore, doc, setDoc, getDoc, onSnapshot, updateDoc, arrayUnion, writeBatch, runTransaction } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+ 
+
+        window.firebase = {
+
+            app: { initializeApp },
+
+            auth: { getAuth, signInAnonymously, onAuthStateChanged, signInWithCustomToken },
+
+            firestore: { getFirestore, doc, setDoc, getDoc, onSnapshot, updateDoc, arrayUnion, writeBatch, runTransaction }
+
+        };
+
+       
+
+        window.dispatchEvent(new CustomEvent('firebase-loaded'));
+
+    </script>
+
+   
+
+    <script>
+
+        if ('serviceWorker' in navigator) {
+
+            window.addEventListener('load', () => {
+
+                navigator.serviceWorker.register('/sw.js')
+
+                    .then(registration => {
+
+                        console.log('ServiceWorker registration successful with scope: ', registration.scope);
+
+                    })
+
+                    .catch(error => {
+
+                        console.log('ServiceWorker registration failed: ', error);
+
+                    });
+
+            });
+
+        }
+
+    </script>
+
+</body>
+
+</html>
